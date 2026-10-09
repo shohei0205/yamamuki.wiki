@@ -17,6 +17,7 @@
 
 ### GitHub メモ
 - [[GitHub Pages の基本|GitHub-Pages-の基本]]：できること・できないこと
+- [[GitHub-Actions-ワークフローの基本]]
 
 ### 山データの配信
 - [[山データの配信と更新手順（案）]]：manifest を yamamuki に置いて、手動で更新する流れ
