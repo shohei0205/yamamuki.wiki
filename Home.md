@@ -15,10 +15,12 @@
 
 ## ページ一覧
 
-### 山データの配信
-
+### GitHub メモ
 - [[GitHub Pages の基本|GitHub-Pages-の基本]]：できること・できないこと
-- [[山データの配信と更新手順（案）]]：yamamuki-data の manifest を yamamuki に置いて、手動で更新する流れ
+
+### 山データの配信
+- [[山データの配信と更新手順（案）]]：manifest を yamamuki に置いて、手動で更新する流れ
+- [[yamamuki-data側の移行計画（案）]]
 
 ### 事故の記録
 
