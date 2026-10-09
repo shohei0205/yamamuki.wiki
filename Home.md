@@ -17,7 +17,7 @@
 
 ### GitHub メモ
 - [[GitHub Pages の基本|GitHub-Pages-の基本]]：できること・できないこと
-- [[GitHub-Actions-ワークフローの基本]]
+- [[GitHub Actions のワークフローの基本|GitHub-Actions-のワークフローの基本]]：仕組み、できること・できないこと、今のワークフロー一覧
 
 ### 山データの配信
 - [[山データの配信と更新手順（案）]]：0.6.0 からの配信の形。yamamuki の参照先ファイルから manifest をたどり、差し替えは yamamuki の PR で行う
