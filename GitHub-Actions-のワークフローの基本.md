@@ -84,16 +84,20 @@
 | `build.yml`（Build） | PR、main への push | Android の core テスト、アプリのビルドと単体テスト、DB のスキーマ確認 |
 | `ios.yml`（iOS） | `ios/` を変えた PR・push | iOS の core テスト、アプリと UI テストのビルド（macOS） |
 | `text-format.yml`（Text format） | PR、main への push | 改行コード・BOM、画面の文言の確認 |
-| `pages.yml`（Pages） | `site/` を変えた main への push、手動 | `site/`（プライバシーポリシー）を Pages に公開 |
+| `pages.yml`（Pages） | `site/` を変えた main への push、手動 | `site/`（プライバシーポリシーと山データのカタログ `data/`）を Pages に公開し、公開後にカタログと manifest を照合 |
+| `peak-data-check.yml`（山データの確認） | `site/data/` などを変えた PR | カタログ・参照先ファイル・manifest のコピーが yamamuki-data の Release と合っているかを確認 |
+| `peak-data-swap.yml`（山データの差し替え PR を作る） | 手動 | 指定した Release の manifest をコピーし、カタログを書き換える PR を作る |
+| `peak-data-watch.yml`（山データの見張り） | 毎日、手動 | 公開中のカタログから manifest とデータ本体を取れるかを確認 |
 
 ### yamamuki-data
 
 | ファイル | きっかけ | やること |
 |---|---|---|
-| `publish-data.yml` | 毎月 1 日（main）、手動 | 全国の OSM データから山頂データを作り、Release と Pages に公開 |
-| `publish-reviewed-data.yml` | 手動 | 確認済みのデータを公開 |
+| `publish-data.yml` | 毎月 1 日（main）、手動 | 全国の OSM データから山頂データを作る。正式版（main）は Release まで、開発版（dev）は検査に通れば Pages にも公開 |
+| `release-gsi-peaks.yml` | 手動 | コミット済みの国土地理院の山頂データから Release を作る |
+| `publish-reviewed-data.yml` | 手動（main・dev） | 確認済みの下書き Release を公開する |
 | `publish-test-points.yml` | 手動（dev） | テストデータを開発版に公開 |
-| `remove-points-data.yml` | 手動 | カタログからデータを外す |
+| `remove-points-data.yml` | 手動（dev） | 開発版のカタログからデータを外す（2026-10-21 から dev だけ） |
 | `test.yml`・`text-format.yml` | PR など | テストと書式の確認 |
 
 ## 8. 画面での見方
