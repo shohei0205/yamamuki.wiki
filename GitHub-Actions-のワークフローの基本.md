@@ -39,7 +39,7 @@
 |---|---|---|---|
 | `pull_request` | PR を作ったとき・push したとき | PR のブランチを main に合わせた状態 | yamamuki の Build・iOS・Text format |
 | `push` | 指定したブランチに push したとき（マージも含む） | push されたブランチ | yamamuki の main への push、`pages.yml` |
-| `schedule` | 決めた日時（cron 形式、UTC） | **既定のブランチ（main）だけ** | yamamuki-data の毎月 1 日の生成 |
+| `schedule` | 決めた日時（cron 形式、UTC） | **既定のブランチ（main）だけ** | yamamuki の山データの見張り（毎日）、yamamuki-data の古い Draft の整理（毎週） |
 | `workflow_dispatch` | Actions の画面の「Run workflow」ボタン。入力欄も作れる | **ボタンを押すときに選んだブランチ** | yamamuki-data の公開、yamamuki の `pages.yml` |
 | `workflow_run` | 別のワークフローが終わったとき | 既定のブランチ（main） | （今は使っていない） |
 | `release` | Release を作った・公開したとき | タグの指すコミット | （今は使っていない） |
@@ -85,20 +85,23 @@
 | `ios.yml`（iOS） | `ios/` を変えた PR・push | iOS の core テスト、アプリと UI テストのビルド（macOS） |
 | `text-format.yml`（Text format） | PR、main への push | 改行コード・BOM、画面の文言の確認 |
 | `pages.yml`（Pages） | `site/` を変えた main への push、手動 | `site/`（プライバシーポリシーと山データのカタログ `data/`）を Pages に公開し、公開後にカタログと manifest を照合 |
-| `peak-data-check.yml`（山データの確認） | `site/data/` などを変えた PR | カタログ・参照先ファイル・manifest のコピーが yamamuki-data の Release と合っているかを確認 |
+| `peak-data-check.yml`（山データの確認） | `site/data/` などを変えた PR | カタログ・manifest のコピーが yamamuki-data の Release と合っているか、廃止した `current.json` がそのままかを確認 |
 | `peak-data-swap.yml`（山データの差し替え PR を作る） | 手動 | 指定した Release の manifest をコピーし、カタログを書き換える PR を作る |
 | `peak-data-watch.yml`（山データの見張り） | 毎日、手動 | 公開中のカタログから manifest とデータ本体を取れるかを確認 |
 
 ### yamamuki-data
 
+2026-11 から main だけで動かす（dev ブランチは廃止。yamamuki-data#97）。
+
 | ファイル | きっかけ | やること |
 |---|---|---|
-| `publish-data.yml` | 毎月 1 日（main）、手動 | 全国の OSM データから山頂データを作る。正式版（main）は Release まで、開発版（dev）は検査に通れば Pages にも公開 |
-| `release-gsi-peaks.yml` | 手動 | コミット済みの国土地理院の山頂データから Release を作る |
-| `publish-reviewed-data.yml` | 手動（main・dev） | 確認済みの下書き Release を公開する |
-| `publish-test-points.yml` | 手動（dev） | テストデータを開発版に公開 |
-| `remove-points-data.yml` | 手動（dev） | 開発版のカタログからデータを外す（2026-10-21 から dev だけ） |
-| `test.yml`・`text-format.yml` | PR など | テストと書式の確認 |
+| `publish-data.yml`（地点 / OSM山頂：下書き Release 生成・検査） | 手動 | 全国の OSM データから山頂データを作り、下書き（Draft）の Release にする。毎月の定期生成は 2026-11 にやめた |
+| `release-gsi-peaks.yml`（地点 / 国土地理院山頂：下書き Release 生成・検査） | 手動 | コミット済みの国土地理院の山頂データから下書きの Release を作る |
+| `preview-data.yml`（共通：Draft-release を試用公開） | 手動 | 下書きを試用版（Pre-release）にする |
+| `publish-reviewed-data.yml`（共通：Pre-release を正式公開） | 手動 | 試用版を正式版にし、yamamuki-data の Pages のカタログを更新する |
+| `cleanup-draft-releases.yml`（共通：古い Draft を定期整理） | 毎週月曜、手動 | 作成から 7 日以上たった下書きを消す（一覧・1 件削除の Action もある） |
+| `release-native-viewer.yml`（データビューワ：下書き Release 生成・検査） | 手動 | データビューワを作り、下書きの Release にする |
+| `test.yml`・`text-format.yml` | PR・push | テストと書式の確認 |
 
 ## 8. 画面での見方
 
